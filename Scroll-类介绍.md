@@ -35,7 +35,7 @@ Scroll类是滚动的一个封装类，可以实现View的平滑滚动效果。
 
 `
 可以看出源码设定了当前的模式为SCROLL_MODE，保存了滚动开始的位置mStartX,mStartY，以及滚动结束的位置mFinalX,mFinalY，滚动的时间mDuration，滚动的距离mDeltaX,mDeltaY。
-之后调用invalidate()方法，此方法会触发View的draw()方法，在draw()方法中会调用computeScroll()方法。mScroller.computeScrollOffset()用来判断滚动有没有结束。如果没有结束，computeScrollOffset()方法根据当前时间和滚动时间计算出现在的位置，然后调用postInvalidate()方法通知view重新绘制，在view的draw()方法中又会调用computeScrollOffset()方法如此反复知道滚动结束，源码如下：
+之后调用invalidate()方法，此方法会触发View的draw()方法，在draw()方法中会调用computeScroll()方法。mScroller.computeScrollOffset()用来判断滚动有没有结束。如果没有结束，computeScrollOffset()方法根据当前时间和滚动时间计算出现在的位置mCurrX ,mCurrY。然后sscrollTo(mScroller.getCurrX(), mScroller.getCurrY())将View移动到(mCurrX,mCurrY)位置处。调用postInvalidate()方法通知view重新绘制，在view的draw()方法中又会调用computeScrollOffset()方法如此反复知道滚动结束，源码如下：
 `
     /**
      * Call this when you want to know the new location.  If it returns true,
