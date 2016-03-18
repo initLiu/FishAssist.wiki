@@ -35,4 +35,35 @@ Scroll类是滚动的一个封装类，可以实现View的平滑滚动效果。
 
 `
 可以看出源码设定了当前的模式为SCROLL_MODE，保存了滚动开始的位置mStartX,mStartY，以及滚动结束的位置mFinalX,mFinalY，滚动的时间mDuration，滚动的距离mDeltaX,mDeltaY。
-之后调用invalidate()方法，此方法会触发View的draw()方法，在draw()方法中会调用computeScroll()方法。mScroller.computeScrollOffset()用来判断滚动有没有结束。如果没有结束，computeScrollOffset()方法根据当前时间和滚动时间计算出现在的位置源码如下：
+之后调用invalidate()方法，此方法会触发View的draw()方法，在draw()方法中会调用computeScroll()方法。mScroller.computeScrollOffset()用来判断滚动有没有结束。如果没有结束，computeScrollOffset()方法根据当前时间和滚动时间计算出现在的位置，然后调用postInvalidate()方法通知view重新绘制，在view的draw()方法中又会调用computeScrollOffset()方法如此反复知道滚动结束，源码如下：
+`
+    /**
+     * Call this when you want to know the new location.  If it returns true,
+     * the animation is not yet finished.
+     */ 
+    public boolean computeScrollOffset() {
+        if (mFinished) {//滚动结束，返回false
+            return false;
+        }
+
+        int timePassed = (int)(AnimationUtils.currentAnimationTimeMillis() - mStartTime);//计算已经滚动了多长时间
+    
+        if (timePassed < mDuration) {//小于滚动持续时间
+            switch (mMode) {
+            case SCROLL_MODE://在startScroll时设置的mode
+                final float x = mInterpolator.getInterpolation(timePassed * mDurationReciprocal);
+                mCurrX = mStartX + Math.round(x * mDeltaX);//根据滚动的时间计算当前应该移动到什么位置
+                mCurrY = mStartY + Math.round(x * mDeltaY);
+                break;
+            case FLING_MODE:
+             ........
+            }
+        }
+        else {
+            mCurrX = mFinalX;
+            mCurrY = mFinalY;
+            mFinished = true;
+        }
+        return true;
+    }
+`
