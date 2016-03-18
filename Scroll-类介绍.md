@@ -67,3 +67,6 @@ Scroll类是滚动的一个封装类，可以实现View的平滑滚动效果。
         return true;
     }
 `
+
+view.getScroll()方法解释：
+此方法取到的是view的左边框的x坐标
