@@ -1,0 +1,14 @@
+`long[] clicks= new long[6];`
+
+`
+
+    @Override
+    public void onClick(View v) {
+        System.arraycopy(clicks, 1, clicks, 0, clicks.length-1);
+        clicks[clicks.length-1] = SystemClock.uptimeMillis();
+        if(clicks[0]>=SystemClock.uptimeMillis()-500){
+	    Log.e("Test", "click");
+        }
+    }
+
+`
