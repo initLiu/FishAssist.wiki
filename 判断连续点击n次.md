@@ -1,4 +1,4 @@
-`long[] clicks= new long[6];`
+`long[] clicks= new long[n];`
 
 `
 
