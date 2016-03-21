@@ -1,5 +1,6 @@
 1.Action test
 一条<Intent-filter>至少包含一个<action>，否者任何Intent请求都不能和<Intent-filter>匹配。如果Intent请求的Action和<Intent-filter>中某一条<action>匹配，那么该Intent就通过了测试。如果Intent请求中没有设定Action类型，那么只要<Intent-filter>中包含<action>，这个Intent请求就将顺利通过测试。
+
 2.Category test
 `
 
@@ -10,6 +11,7 @@
     </intent-filter>
 `
 只有当Intent请求中所有的Category与组件中某一个IntentFilter的<category>完全匹配是，才会让该Intent请求通过测试，IntentFile中多余的<category>声明并不会导致匹配失败。一个没有指定任何category的IntentFilter仅仅只会匹配没有设置category的Intent请求。
+
 3.数据测试
 `
 
