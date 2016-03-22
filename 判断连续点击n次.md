@@ -1,5 +1,4 @@
 `long[] clicks= new long[n];`
-
 `
 
     @Override
