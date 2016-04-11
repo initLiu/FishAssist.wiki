@@ -19,3 +19,9 @@ You can test this with a few lines of code:
 4. Launch your activity again -> the static variable will be non-null
 5. Kill your application process from DDMS(stop button in the devices window).
 6. Restart your activity -> the static will have null value.
+
+1.特别留意单例对象中不合理的持有
+虽然单例模式简单实用，提供了很多便利性，但是**因为单例的生命周期和应用保持一致**，使用不合理很容易出现持有对象的泄漏。
+
+2.谨慎使用static对象
+**因为static的生命周期过长，和应用的进程保持一致**，使用不当很可能导致对象泄漏，在Android中应该谨慎使用static对象。
